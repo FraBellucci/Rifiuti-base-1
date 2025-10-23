@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz Gestione Rifiuti ICT</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h2 { color: #2E86C1; }
+  .question { margin-bottom: 15px; }
+  .answers { margin-left: 20px; }
+  button { padding: 10px 20px; background-color: #2E86C1; color: white; border: none; cursor: pointer; }
+  button:hover { background-color: #1B4F72; }
+  .result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Quiz: Gestione Rifiuti ICT</h2>
+
+<form id="quizForm">
+
+  <div class="question">
+    <p>1. Cosa si intende per rifiuto secondo la normativa?</p>
+    <div class="answers">
+      <label><input type="radio" name="q1" value="wrong" /> Qualsiasi materiale riciclabile</label><br/>
+      <label><input type="radio" name="q1" value="correct" /> Qualsiasi sostanza o oggetto che si intende o si è obbligati a disfarsi</label><br/>
+      <label><input type="radio" name="q1" value="wrong" /> Solo materiali pericolosi</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <p>2. Quali dei seguenti rientrano nella categoria RAEE?</p>
+    <div class="answers">
+      <label><input type="radio" name="q2" value="correct" /> Computer, monitor, stampanti</label><br/>
+      <label><input type="radio" name="q2" value="wrong" /> Materiali da imballaggio cartacei</label><br/>
+      <label><input type="radio" name="q2" value="wrong" /> Sostanze chimiche liquide</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <p>3. Perché le batterie ICT sono considerate rifiuti pericolosi?</p>
+    <div class="answers">
+      <label><input type="radio" name="q3" value="wrong" /> Perché sono facili da riciclare</label><br/>
+      <label><input type="radio" name="q3" value="correct" /> Perché contengono sostanze nocive come litio e mercurio</label><br/>
+      <label><input type="radio" name="q3" value="wrong" /> Perché sono pesanti</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <p>4. Qual è il decreto legislativo principale che regola i rifiuti in Italia?</p>
+    <div class="answers">
+      <label><input type="radio" name="q4" value="correct" /> D.Lgs. 152/2006</label><br/>
+      <label><input type="radio" name="q4" value="wrong" /> D.Lgs. 81/2008</label><br/>
+      <label><input type="radio" name="q4" value="wrong" /> Regolamento UE 2014/955</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <p>5. Cos'è il registro di carico e scarico?</p>
+    <div class="answers">
+      <label><input type="radio" name="q5" value="wrong" /> Documento che accompagna il trasporto del rifiuto</label><br/>
+      <label><input type="radio" name="q5" value="correct" /> Documento per annotare quantità e tipologia dei rifiuti prodotti</label><br/>
+      <label><input type="radio" name="q5" value="wrong" /> Elenco di operatori autorizzati</label>
+    </div>
+  </div>
+
+  <button type="button" onclick="checkQuiz()">Verifica Risposte</button>
+</form>
+
+<div id="result" class="result"></div>
+
+<script>
+function checkQuiz() {
+  const form = document.getElementById('quizForm');
+  let score = 0;
+  const total = 5;
+  const answers = ['correct', 'correct', 'correct', 'correct', 'correct'];
+
+  for(let i=1; i<=total; i++) {
+    const q = form['q' + i];
+    for (let j=0; j<q.length; j++) {
+      if(q[j].checked && q[j].value === answers[i-1]) {
+        score++;
+      }
+    }
+  }
+
+  const percent = (score / total) * 100;
+  let message = `Hai risposto correttamente a ${score} domande su ${total} (${percent}%).`;
+  if (percent === 100) {
+    message += " Ottimo lavoro!";
+  } else if (percent >= 60) {
+    message += " Buon lavoro, ma puoi migliorare.";
+  } else {
+    message += " Ti consigliamo di rivedere gli argomenti trattati.";
+  }
+
+  document.getElementById('result').innerText = message;
+}
+</script>
+
+</body>
+</html>
